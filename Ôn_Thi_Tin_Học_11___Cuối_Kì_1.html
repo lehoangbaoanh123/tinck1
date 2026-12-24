@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Thi Tin Học 11 — Cuối Kì 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .flashcard-inner { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    .tab-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+    }
+    .dark .tab-active {
+      background-color: #6366f1;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">Tin Học 11 · CK1</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">34 câu hỏi chuẩn đề mới</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+        <button data-nav="dashboard" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan
+        </button>
+        <button data-nav="practice" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i> Luyện tập
+        </button>
+        <button data-nav="exam" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="timer" class="w-4 h-4"></i> Thi thử
+        </button>
+        <button data-nav="flashcards" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i> Flashcard
+        </button>
+        <button data-nav="bank" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="search" class="w-4 h-4"></i> Ngân hàng
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" aria-label="Chuyển chế độ sáng tối" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-600"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Mở menu" class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 grid grid-cols-2 gap-1.5">
+      <button data-nav="dashboard" type="button" class="nav-btn-mobile px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan
+      </button>
+      <button data-nav="practice" type="button" class="nav-btn-mobile px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+        <i data-lucide="book-open-check" class="w-4 h-4"></i> Luyện tập
+      </button>
+      <button data-nav="exam" type="button" class="nav-btn-mobile px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+        <i data-lucide="timer" class="w-4 h-4"></i> Thi thử
+      </button>
+      <button data-nav="flashcards" type="button" class="nav-btn-mobile px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+        <i data-lucide="layers" class="w-4 h-4"></i> Flashcard
+      </button>
+      <button data-nav="bank" type="button" class="nav-btn-mobile col-span-2 px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+        <i data-lucide="search" class="w-4 h-4"></i> Ngân hàng câu hỏi &amp; Tra cứu
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-16">
+
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 text-white p-6 sm:p-8 shadow-lg">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-2xl space-y-2">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Đề cương Tin học 11 · Học kì 1
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hệ thống ôn tập &amp; thi thử cuối kì 1</h1>
+            <p class="text-indigo-100 text-sm sm:text-base">
+              Đầy đủ 26 câu trắc nghiệm 4 lựa chọn và 8 câu Đúng/Sai (32 ý) từ Bài 6 đến Bài 14 kèm giải thích chi tiết theo SGK Tin học 11.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="heroStartPractice" type="button" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-semibold text-sm hover:bg-indigo-50 transition-colors shadow-sm flex items-center gap-2">
+              <i data-lucide="play" class="w-4 h-4"></i> Luyện tập ngay
+            </button>
+            <button id="heroStartExam" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-500/40 hover:bg-indigo-500/60 border border-white/25 text-white font-semibold text-sm transition-colors flex items-center gap-2">
+              <i data-lucide="timer" class="w-4 h-4"></i> Vào phòng thi thử
+            </button>
+          </div>
+        </div>
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-16 w-48 h-48 rounded-full bg-violet-400/20 blur-2xl pointer-events-none"></div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-2">
+            <span>Tiến độ ôn tập</span>
+            <span class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold" id="statAttempted">0/34</div>
+          <div class="mt-2 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div id="statProgressBar" class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-2">
+            <span>Tỉ lệ chính xác</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <i data-lucide="target" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400" id="statAccuracy">0%</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="statCorrectSub">0 câu đạt điểm tối đa</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-2">
+            <span>Cần ôn lại (Sai)</span>
+            <span class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+              <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400" id="statWrong">0</div>
+          <button id="quickReviewWrongBtn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mt-1">Luyện lại ngay →</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-2">
+            <span>Đã đánh dấu sao</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400" id="statBookmarked">0</div>
+          <button id="quickReviewBookmarkBtn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mt-1">Xem câu đánh dấu →</button>
+        </div>
+      </div>
+
+      <!-- Analytics + Lessons Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Chart -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-bold text-base">Mức độ nắm vững theo từng bài</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Phần trăm hoàn thành đúng trên tổng số câu mỗi bài</p>
+            </div>
+            <button id="resetProgressBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Đặt lại tiến độ
+            </button>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="lessonChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Exam History & Quick Actions -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i> Lịch sử thi thử
+              </h2>
+              <span class="text-xs text-slate-500 dark:text-slate-400" id="examHistoryCount">0 lượt</span>
+            </div>
+            <div id="examHistoryList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson Cards -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-lg">Danh mục bài học trong đề cương</h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Nhấn vào bài để luyện tập riêng</span>
+        </div>
+        <div id="lessonGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRACTICE ==================== -->
+    <section id="view-practice" class="hidden space-y-5">
+      <!-- Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="practiceLessonFilter" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Bài học</label>
+            <select id="practiceLessonFilter" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Tất cả bài học (34 câu)</option>
+            </select>
+          </div>
+          <div>
+            <label for="practiceTypeFilter" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Dạng câu hỏi</label>
+            <select id="practiceTypeFilter" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Tất cả dạng bài</option>
+              <option value="mcq">Phần 1: Trắc nghiệm 4 lựa chọn</option>
+              <option value="tf">Phần 2: Đúng / Sai (4 ý)</option>
+            </select>
+          </div>
+          <div>
+            <label for="practiceStatusFilter" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Trạng thái</label>
+            <select id="practiceStatusFilter" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Tất cả câu hỏi</option>
+              <option value="unanswered">Chưa làm</option>
+              <option value="wrong">Đã làm sai / chưa trọn điểm</option>
+              <option value="bookmarked">Đã đánh dấu sao</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="practiceShuffleQ" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500">
+              <span>Trộn thứ tự câu</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="practiceShuffleOpt" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500">
+              <span>Trộn đáp án A/B/C/D</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="practiceCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">0 câu</span>
+            <button id="practiceRedoSessionBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Làm lại phiên này
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div id="practiceCardContainer">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm">Bảng câu hỏi</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Phím tắt: ← →, A-D, F</span>
+          </div>
+          <div id="practicePalette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đúng</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Sai</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Đánh dấu</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span> Chưa làm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MOCK EXAM ==================== -->
+    <section id="view-exam" class="hidden space-y-6">
+      <!-- Exam Setup -->
+      <div id="examSetupPanel" class="max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-2xl font-extrabold">Phòng thi thử Tin học 11 — CK1</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Chấm điểm tự động theo cấu trúc đề mới của Bộ GD&amp;ĐT (Thang điểm 10)</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="exam-preset-card cursor-pointer rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 block transition-all">
+            <input type="radio" name="examPreset" value="full" checked class="sr-only">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-base">Đề tổng ôn đầy đủ</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">45 phút</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Toàn bộ 26 câu trắc nghiệm (6,0đ) + 8 câu Đúng/Sai (4,0đ). Kiểm tra toàn diện kiến thức.</p>
+          </label>
+
+          <label class="exam-preset-card cursor-pointer rounded-2xl border-2 border-slate-200 dark:border-slate-700 p-4 block transition-all hover:border-indigo-400">
+            <input type="radio" name="examPreset" value="standard" class="sr-only">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-base">Đề chuẩn thi nhanh</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">25 phút</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Ngẫu nhiên 16 câu trắc nghiệm (6,0đ) + 4 câu Đúng/Sai (4,0đ) phân bổ đều các bài.</p>
+          </label>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+          <div class="font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-4 h-4 text-indigo-500"></i> Quy tắc chấm điểm phần Đúng / Sai (chuẩn Bộ GD&amp;ĐT):
+          </div>
+          <p>• Đúng 1/4 ý: <strong>10%</strong> số điểm câu &nbsp;|&nbsp; Đúng 2/4 ý: <strong>25%</strong> &nbsp;|&nbsp; Đúng 3/4 ý: <strong>50%</strong> &nbsp;|&nbsp; Đúng 4/4 ý: <strong>100%</strong> số điểm câu.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+            <input id="examShuffleToggle" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500">
+            <span>Trộn ngẫu nhiên câu hỏi &amp; đáp án A/B/C/D</span>
+          </label>
+          <button id="startExamBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="play-circle" class="w-4 h-4"></i> Bắt đầu tính giờ
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Exam Workspace -->
+      <div id="examActivePanel" class="hidden space-y-5">
+        <!-- Sticky Exam Bar -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="examTimerBox" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-mono font-bold text-base flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span id="examTimerText">45:00</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Đã làm: <strong id="examAnsweredCount" class="text-slate-900 dark:text-white">0/34</strong>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="examQuitBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Thoát</button>
+            <button id="examSubmitTriggerBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-1.5">
+              <i data-lucide="send" class="w-4 h-4"></i> Nộp bài
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div id="examQuestionContainer"></div>
+          </div>
+          <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm">Phiếu trả lời</h3>
+            <div class="space-y-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Phần 1 · Trắc nghiệm</div>
+                <div id="examPaletteMcq" class="grid grid-cols-6 gap-1.5"></div>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Phần 2 · Đúng / Sai</div>
+                <div id="examPaletteTf" class="grid grid-cols-6 gap-1.5"></div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600"></span> Đã làm</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Gắn cờ</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span> Chưa làm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Result Panel -->
+      <div id="examResultPanel" class="hidden space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i> Hoàn thành bài thi thử
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold" id="resultTitle">Kết quả bài làm</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400" id="resultSubtitle"></p>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="text-center px-6 py-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900">
+                <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-300 uppercase">Điểm hệ 10</div>
+                <div class="text-4xl font-black text-indigo-700 dark:text-indigo-400" id="resultScore10">0.00</div>
+              </div>
+              <div class="space-y-1.5 text-sm">
+                <div>Phần 1 (TN): <strong id="resultMcqScore">0/0</strong></div>
+                <div>Phần 2 (Đ/S): <strong id="resultTfScore">0/0</strong></div>
+                <div>Thời gian: <strong id="resultTimeUsed">00:00</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button data-review-filter="all" type="button" class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Xem tất cả</button>
+              <button data-review-filter="wrong" type="button" class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Chỉ xem câu sai / mất điểm</button>
+            </div>
+            <button id="examNewAttemptBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5">
+              <i data-lucide="rotate-cw" class="w-4 h-4"></i> Thi lại đề mới
+            </button>
+          </div>
+        </div>
+
+        <div id="examReviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+          <label for="fcLessonFilter" class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">Chọn bài:</label>
+          <select id="fcLessonFilter" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Tất cả bài học</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fcCounter" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">1 / 34</span>
+          <button id="fcShuffleBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Trộn thẻ
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Card -->
+      <div id="flashcardBox" class="perspective-1000 cursor-pointer select-none">
+        <div id="flashcardInner" class="flashcard-inner relative w-full min-h-[340px] sm:min-h-[370px] transform-style-3d">
+          <!-- Front -->
+          <div class="backface-hidden absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fcFrontBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300"></span>
+              <span id="fcMasteredTag" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Đã thuộc</span>
+            </div>
+            <div class="my-auto py-4 space-y-3 overflow-y-auto max-h-[220px]">
+              <div id="fcFrontQuestion" class="text-base sm:text-lg font-bold leading-relaxed"></div>
+              <div id="fcFrontSub" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1"></div>
+            </div>
+            <div class="text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
+              <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> Nhấn vào thẻ hoặc phím Space để lật xem đáp án
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-indigo-50 to-white dark:from-slate-900 dark:to-indigo-950/40 rounded-3xl p-6 sm:p-8 border-2 border-indigo-200 dark:border-indigo-800 shadow-md flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Đáp án &amp; Giải thích</span>
+              <span class="text-xs text-slate-400">Nhấn để lật lại</span>
+            </div>
+            <div id="fcBackContent" class="my-auto py-3 space-y-3 overflow-y-auto max-h-[240px] text-sm"></div>
+            <div class="text-center text-xs text-slate-400">Đánh giá mức độ ghi nhớ của bạn bên dưới</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button id="fcPrevBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Thẻ trước
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="fcMarkReviewBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-sm font-semibold hover:bg-amber-200 dark:hover:bg-amber-900/60 flex items-center gap-1.5">
+            <i data-lucide="bookmark-plus" class="w-4 h-4"></i> Cần ôn thêm
+          </button>
+          <button id="fcMarkMasteredBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="check" class="w-4 h-4"></i> Đã thuộc
+          </button>
+        </div>
+        <button id="fcNextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5">
+          Thẻ sau <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: QUESTION BANK ==================== -->
+    <section id="view-bank" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="bankSearchInput" type="text" placeholder="Tìm từ khóa (vd: CREATE TABLE, khoá ngoài, UPS, mã vạch...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <select id="bankLessonFilter" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">Tất cả bài học</option>
+        </select>
+        <select id="bankTypeFilter" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">Tất cả dạng bài</option>
+          <option value="mcq">Trắc nghiệm</option>
+          <option value="tf">Đúng / Sai</option>
+        </select>
+        <button id="bankToggleAnswersBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-sm font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 whitespace-nowrap">
+          Ẩn đáp án
+        </button>
+      </div>
+
+      <div class="text-xs text-slate-500 dark:text-slate-400 px-1" id="bankResultCount">Hiển thị 34 câu hỏi</div>
+      <div id="bankList" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- In-page Modal -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+          <i data-lucide="help-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="modalTitle" class="font-bold text-base">Xác nhận</h3>
+          <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Hủy</button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toastText"></span>
+  </div>
+
+<script>
+/* =========================================================
+   COMPLETE DATASET FROM "CÂU HỎI ÔN TẬP CK1.docx" (TIN HỌC 11)
+   ========================================================= */
+const LESSONS = [
+  { id: 'bai6', short: 'Bài 6', title: 'Lưu trữ và chia sẻ tệp tin trên Internet', icon: 'cloud' },
+  { id: 'bai9', short: 'Bài 9', title: 'Giao tiếp an toàn trên Internet', icon: 'shield-check' },
+  { id: 'bai10', short: 'Bài 10', title: 'Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí', icon: 'bar-chart-3' },
+  { id: 'bai11', short: 'Bài 11', title: 'Cơ sở dữ liệu', icon: 'database' },
+  { id: 'bai12', short: 'Bài 12', title: 'Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu', icon: 'server' },
+  { id: 'bai13', short: 'Bài 13', title: 'Cơ sở dữ liệu quan hệ', icon: 'table-2' },
+  { id: 'bai14', short: 'Bài 14', title: 'Ngôn ngữ SQL và bảo mật, an toàn hệ CSDL', icon: 'terminal' }
+];
+
+const QUESTIONS = [
+  // ==================== PHẦN 1: TRẮC NGHIỆM (26 CÂU) ====================
+  // BÀI 6
+  {
+    id: 'mcq-b6-1', type: 'mcq', lesson: 'bai6',
+    question: 'Dịch vụ lưu trữ và chia sẻ tệp tin trên Internet còn được gọi với tên phổ biến nào khác?',
+    options: ['Ổ đĩa cứng ngoài', 'Lưu trữ đám mây', 'Mạng xã hội cục bộ', 'Máy chủ ảo chuyên dụng'],
+    answer: 1,
+    explanation: 'Dịch vụ lưu trữ và chia sẻ tệp tin trên Internet còn được gọi là dịch vụ "Lưu trữ đám mây".'
+  },
+  {
+    id: 'mcq-b6-2', type: 'mcq', lesson: 'bai6',
+    question: 'Trong các chế độ chia sẻ tệp tin trên ổ đĩa trực tuyến, chế độ nào là quyền cao nhất cho phép người dùng thực hiện mọi thao tác như xem, nhận xét, chỉnh sửa, xoá, tạo mới và đổi tên?',
+    options: ['Quyền chỉ xem', 'Quyền được nhận xét', 'Quyền tải xuống', 'Quyền chỉnh sửa'],
+    answer: 3,
+    explanation: 'Quyền chỉnh sửa là quyền cao nhất cho phép xem, nhận xét và thực hiện mọi thao tác với thư mục và tệp (chỉnh sửa, xoá, tạo mới, đổi tên,...).'
+  },
+  {
+    id: 'mcq-b6-3', type: 'mcq', lesson: 'bai6',
+    question: 'Để bắt đầu tải một tệp từ máy tính lên Google Drive, tại giao diện làm việc chính, người dùng cần nháy chuột vào biểu tượng hoặc lệnh nào ở góc trên bên trái?',
+    options: ['Lệnh Cài đặt', 'Lệnh Thùng rác', 'Lệnh + Mới', 'Lệnh Chia sẻ'],
+    answer: 2,
+    explanation: 'Người dùng nháy chuột vào lệnh "+ Mới" ở góc trên bên trái để mở bảng chọn và chọn lệnh "Tải tệp lên".'
+  },
+  {
+    id: 'mcq-b6-4', type: 'mcq', lesson: 'bai6',
+    question: 'Sau khi đã chia sẻ một thư mục hoặc tệp tin cho người khác trên ổ đĩa trực tuyến, chủ sở hữu có thể làm gì?',
+    options: ['Không thể thay đổi quyền vĩnh viễn', 'Phải xóa tài khoản Google Drive', 'Có thể huỷ bỏ hoặc thay đổi chế độ chia sẻ', 'Chỉ có thể nâng cấp dung lượng'],
+    answer: 2,
+    explanation: 'Sau khi chia sẻ thư mục, tệp, người dùng có thể huỷ bỏ việc chia sẻ này hoặc thay đổi chế độ chia sẻ bất cứ lúc nào.'
+  },
+  // BÀI 9
+  {
+    id: 'mcq-b9-1', type: 'mcq', lesson: 'bai9',
+    question: 'Đâu là ba nguyên tắc cơ bản giúp nhận biết và phòng tránh lừa đảo trên không gian số?',
+    options: ['Tin tưởng, Chuyển ngay, Giữ bí mật', 'Hãy chậm lại; Kiểm tra ngay; Dừng lại, không gửi', 'Gọi lại, Làm theo, Cung cấp mã OTP', 'Bỏ qua, Xóa tin nhắn, Trả phí nhận thưởng'],
+    answer: 1,
+    explanation: 'Để phòng tránh lừa đảo trên không gian số, cần tuân thủ 3 nguyên tắc: Hãy chậm lại; Kiểm tra ngay; Dừng lại, không gửi.'
+  },
+  {
+    id: 'mcq-b9-2', type: 'mcq', lesson: 'bai9',
+    question: 'Theo Bộ Quy tắc ứng xử trên mạng xã hội (Quyết định số 874/QĐ-BTTTT), đâu KHÔNG phải là một trong bốn quy tắc ứng xử chính trong môi trường số?',
+    options: ['Tôn trọng, tuân thủ pháp luật', 'Lành mạnh', 'Tự do tuyệt đối, không giới hạn', 'An toàn, bảo mật thông tin'],
+    answer: 2,
+    explanation: 'Bốn quy tắc ứng xử chính gồm: (1) Tôn trọng, tuân thủ pháp luật; (2) Lành mạnh; (3) An toàn, bảo mật thông tin; (4) Trách nhiệm.'
+  },
+  {
+    id: 'mcq-b9-3', type: 'mcq', lesson: 'bai9',
+    question: 'Khi nhận được thông báo trúng thưởng qua mạng nhưng yêu cầu phải chuyển trước một khoản phí nhỏ để làm thủ tục nhận giải, em nên xử lí như thế nào?',
+    options: ['Chuyển phí ngay vì số tiền rất nhỏ', 'Gửi thông tin thẻ ngân hàng để họ trừ phí', 'Dừng lại, không gửi bất kỳ khoản phí nào', 'Chia sẻ đường link cho bạn bè cùng nhận'],
+    answer: 2,
+    explanation: 'Đây là hình thức lừa đảo dưới dạng thông báo tin tốt. Tuyệt đối không bao giờ trả phí trước để nhận thưởng sau.'
+  },
+  // BÀI 10
+  {
+    id: 'mcq-b10-1', type: 'mcq', lesson: 'bai10',
+    question: 'Những công việc như thêm mới, xoá bỏ và chỉnh sửa dữ liệu trong các bài toán quản lí được gọi chung là gì?',
+    options: ['Cập nhật dữ liệu', 'Truy xuất dữ liệu', 'Sao lưu dữ liệu', 'Thu thập dữ liệu'],
+    answer: 0,
+    explanation: 'Việc thêm, xoá và chỉnh sửa dữ liệu là những công việc thường được thực hiện với dữ liệu của các bài toán quản lí và được gọi chung là cập nhật dữ liệu.'
+  },
+  {
+    id: 'mcq-b10-2', type: 'mcq', lesson: 'bai10',
+    question: 'Việc tìm kiếm, sắp xếp hay lọc ra các dữ liệu theo những tiêu chí nào đó từ dữ liệu đã có được gọi là gì?',
+    options: ['Nhập liệu thủ công', 'Truy xuất dữ liệu', 'Xóa bỏ dữ liệu', 'Mã hóa dữ liệu'],
+    answer: 1,
+    explanation: 'Việc tìm kiếm, sắp xếp hay lọc ra các dữ liệu theo những tiêu chí nào đó từ dữ liệu đã có thường được gọi là truy xuất dữ liệu.'
+  },
+  {
+    id: 'mcq-b10-3', type: 'mcq', lesson: 'bai10',
+    question: 'Hoạt động lập bảng phân loại kết quả học tập (tính số lượng, tỉ lệ học sinh Giỏi, Khá, Trung bình, Yếu) từ bảng điểm đã có thuộc nhóm công việc nào?',
+    options: ['Cập nhật dữ liệu', 'Thu thập dữ liệu tự động', 'Khai thác thông tin', 'Sao chép dữ liệu'],
+    answer: 2,
+    explanation: 'Những công việc đòi hỏi phải phân tích, thống kê, tính toán từ dữ liệu đã có để được thông tin cần thiết được gọi là khai thác thông tin.'
+  },
+  {
+    id: 'mcq-b10-4', type: 'mcq', lesson: 'bai10',
+    question: 'Tại các quầy thanh toán siêu thị, thiết bị nào giúp thu thập dữ liệu mặt hàng tự động thay cho việc nhập thủ công?',
+    options: ['Máy in hóa đơn', 'Đầu đọc mã vạch', 'Công tơ điện tử', 'Bàn phím cơ học'],
+    answer: 1,
+    explanation: 'Tại quầy thanh toán, nhân viên chỉ cần đưa hàng hóa dán mã vạch qua đầu đọc mã vạch để đọc mã và gửi dữ liệu cho máy tính lập đơn hàng tự động.'
+  },
+  {
+    id: 'mcq-b10-5', type: 'mcq', lesson: 'bai10',
+    question: 'Mục đích chính của hoạt động quản lí là gì?',
+    options: ['Chỉ để lưu trữ giấy tờ', 'Hạn chế việc dùng máy tính', 'Thay thế hoàn toàn con người', 'Xử lí thông tin để ra quyết định'],
+    answer: 3,
+    explanation: 'Quản lí là hoạt động rất phổ biến với mục đích chính là xử lí thông tin để đưa ra các quyết định phù hợp.'
+  },
+  // BÀI 11
+  {
+    id: 'mcq-b11-1', type: 'mcq', lesson: 'bai11',
+    question: 'Cơ sở dữ liệu (CSDL) là gì?',
+    options: ['Một phần mềm soạn thảo văn bản', 'Tập hợp dữ liệu có liên quan, lưu trữ có tổ chức', 'Các tệp tin rời rạc không liên quan nhau', 'Thiết bị phần cứng lưu trữ dữ liệu ngoài'],
+    answer: 1,
+    explanation: 'CSDL là một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính.'
+  },
+  {
+    id: 'mcq-b11-2', type: 'mcq', lesson: 'bai11',
+    question: 'Việc hạn chế lưu trữ các dữ liệu trùng lặp cũng như những dữ liệu dễ dàng tính toán, khai thác được từ dữ liệu đã có thể hiện thuộc tính nào của CSDL?',
+    options: ['Tính toàn vẹn', 'Tính bảo mật và an toàn', 'Tính không dư thừa', 'Tính độc lập dữ liệu'],
+    answer: 2,
+    explanation: 'Tính không dư thừa của CSDL là việc hạn chế lưu trữ các dữ liệu trùng lặp và những dữ liệu có thể suy diễn, khai thác từ dữ liệu cơ sở đã có.'
+  },
+  {
+    id: 'mcq-b11-3', type: 'mcq', lesson: 'bai11',
+    question: 'Khả năng các mô đun phần mềm ứng dụng không cần phải cập nhật, sửa đổi khi thay đổi cách thức tổ chức hoặc lưu trữ dữ liệu được gọi là thuộc tính gì?',
+    options: ['Tính độc lập dữ liệu', 'Tính cấu trúc', 'Tính nhất quán', 'Tính toàn vẹn'],
+    answer: 0,
+    explanation: 'Tính độc lập dữ liệu là khả năng các mô đun phần mềm ứng dụng không cần phải cập nhật khi thay đổi cách thức tổ chức hoặc lưu trữ dữ liệu.'
+  },
+  {
+    id: 'mcq-b11-4', type: 'mcq', lesson: 'bai11',
+    question: 'Quy định điểm đánh giá học tập của học sinh phải là số không âm và nhỏ hơn hoặc bằng 10 phản ánh thuộc tính cơ bản nào của CSDL?',
+    options: ['Tính không dư thừa', 'Tính toàn vẹn', 'Tính độc lập dữ liệu', 'Tính bảo mật'],
+    answer: 1,
+    explanation: 'Tính toàn vẹn yêu cầu các giá trị dữ liệu lưu trữ phải thoả mãn những ràng buộc cụ thể tuỳ thuộc vào thực tế mà nó phản ánh.'
+  },
+  {
+    id: 'mcq-b11-5', type: 'mcq', lesson: 'bai11',
+    question: 'Hệ thống bán vé máy bay đảm bảo không bao giờ xảy ra tình trạng hai đại lí bán cùng một ghế ngồi trên một chuyến bay cho hai khách hàng khác nhau là để đảm bảo thuộc tính nào?',
+    options: ['Tính cấu trúc', 'Tính độc lập', 'Tính không dư thừa', 'Tính nhất quán'],
+    answer: 3,
+    explanation: 'Tính nhất quán đòi hỏi dữ liệu trong CSDL luôn được đảm bảo đúng đắn sau các thao tác cập nhật dữ liệu, kể cả khi có nhiều người truy cập đồng thời hoặc gặp sự cố.'
+  },
+  // BÀI 12
+  {
+    id: 'mcq-b12-1', type: 'mcq', lesson: 'bai12',
+    question: 'Một hệ cơ sở dữ liệu (hệ CSDL) đầy đủ bao gồm ba thành phần nào sau đây?',
+    options: ['CSDL, hệ QTCSDL và phần mềm ứng dụng CSDL', 'Phần cứng, hệ điều hành và trình duyệt web', 'CSDL, mạng Internet và thiết bị ngoại vi', 'Máy chủ, máy trạm và cáp truyền dẫn'],
+    answer: 0,
+    explanation: 'Một hệ thống gồm ba thành phần: CSDL, hệ QTCSDL và các phần mềm ứng dụng CSDL được gọi là một hệ CSDL.'
+  },
+  {
+    id: 'mcq-b12-2', type: 'mcq', lesson: 'bai12',
+    question: 'Chức năng sao lưu dự phòng (backup) và khôi phục dữ liệu của hệ quản trị CSDL thuộc nhóm chức năng nào?',
+    options: ['Định nghĩa dữ liệu', 'Cập nhật và truy xuất dữ liệu', 'Bảo mật, an toàn CSDL', 'Giao diện lập trình ứng dụng'],
+    answer: 2,
+    explanation: 'Hệ QTCSDL cung cấp các phương tiện sao lưu dự phòng và khôi phục dữ liệu thuộc nhóm chức năng bảo mật, an toàn CSDL.'
+  },
+  {
+    id: 'mcq-b12-3', type: 'mcq', lesson: 'bai12',
+    question: 'Đâu là ưu điểm nổi bật của hệ CSDL phân tán so với hệ CSDL tập trung?',
+    options: ['Thiết kế đơn giản, ít tốn chi phí duy trì', 'Dễ dàng mở rộng, tính sẵn sàng và độ tin cậy cao', 'Dễ đảm bảo tính nhất quán và bảo mật hơn', 'Chỉ lưu trữ dữ liệu trên một máy tính duy nhất'],
+    answer: 1,
+    explanation: 'Hệ CSDL phân tán có ưu điểm dễ dàng mở rộng thêm trạm dữ liệu, đồng thời nâng cao tính sẵn sàng và độ tin cậy nhờ dữ liệu được lưu trữ ở nhiều máy khác nhau.'
+  },
+  // BÀI 13
+  {
+    id: 'mcq-b13-1', type: 'mcq', lesson: 'bai13',
+    question: 'Trong cơ sở dữ liệu quan hệ, mỗi hàng của một bảng dữ liệu được gọi là gì?',
+    options: ['Trường (field)', 'Bản ghi (record)', 'Khoá ngoài', 'Kiểu dữ liệu'],
+    answer: 1,
+    explanation: 'Mỗi hàng của bảng được gọi là một bản ghi (record), là tập hợp các thông tin về một đối tượng cụ thể được quản lí trong bảng.'
+  },
+  {
+    id: 'mcq-b13-2', type: 'mcq', lesson: 'bai13',
+    question: 'Trường (hoặc nhóm trường) của bảng A đồng thời là khoá chính ở một bảng khác (bảng B) để tạo mối liên kết giữa hai bảng được gọi là gì của bảng A?',
+    options: ['Khoá chính', 'Thuộc tính định danh', 'Khoá ngoài', 'Bản ghi liên kết'],
+    answer: 2,
+    explanation: 'Mỗi bảng (A) có thể có trường hay nhóm các trường (k) làm thành khoá chính ở một bảng khác (B). Khi đó k được gọi là khoá ngoài của bảng A.'
+  },
+  {
+    id: 'mcq-b13-3', type: 'mcq', lesson: 'bai13',
+    question: 'Việc xác định kiểu dữ liệu phù hợp cho từng trường trong bảng CSDL có mục đích chính là gì?',
+    options: ['Tạo liên kết giữa các bảng khác nhau', 'Sắp xếp thứ tự các bản ghi tự động', 'Thay thế hoàn toàn vai trò khoá chính', 'Hạn chế lãng phí dung lượng và kiểm soát tính đúng đắn'],
+    answer: 3,
+    explanation: 'Xác định kiểu dữ liệu của các trường giúp hạn chế việc lãng phí dung lượng lưu trữ và kiểm soát tính đúng đắn về lôgic của dữ liệu nhập vào.'
+  },
+  // BÀI 14
+  {
+    id: 'mcq-b14-1', type: 'mcq', lesson: 'bai14',
+    question: 'Trong ngôn ngữ truy vấn SQL, câu lệnh nào thuộc nhóm định nghĩa dữ liệu (DDL) dùng để khởi tạo một bảng mới?',
+    options: ['CREATE TABLE', 'INSERT INTO', 'SELECT FROM', 'UPDATE SET'],
+    answer: 0,
+    explanation: 'Trong thành phần DDL của SQL, câu truy vấn CREATE TABLE dùng để khởi tạo bảng (CREATE DATABASE khởi tạo CSDL).'
+  },
+  {
+    id: 'mcq-b14-2', type: 'mcq', lesson: 'bai14',
+    question: 'Câu lệnh SQL nào sau đây được dùng để cấp quyền truy cập CSDL cho người dùng?',
+    options: ['REVOKE', 'DELETE', 'GRANT', 'ALTER'],
+    answer: 2,
+    explanation: 'Trong thành phần DCL (kiểm soát quyền truy cập), GRANT dùng để cấp quyền cho người dùng, còn REVOKE dùng để thu hồi quyền.'
+  },
+  {
+    id: 'mcq-b14-3', type: 'mcq', lesson: 'bai14',
+    question: 'Giải pháp hiệu quả nhất để khắc phục sự cố hệ thống cấp điện ngừng đột ngột cho máy chủ quản trị CSDL là gì?',
+    options: ['Sao lưu dữ liệu ra USB', 'Dùng bộ lưu điện (UPS)', 'Phân quyền cho người dùng', 'Ghi nhật kí hệ thống (log file)'],
+    answer: 1,
+    explanation: 'Khi hệ thống cấp điện ngừng đột ngột, giải pháp là dùng bộ lưu điện để cấp điện ngay lập tức cho hệ thống máy tính quản trị CSDL.'
+  },
+
+  // ==================== PHẦN 2: ĐÚNG / SAI (8 CÂU = 32 Ý) ====================
+  // BÀI 6
+  {
+    id: 'tf-b6-1', type: 'tf', lesson: 'bai6',
+    question: 'Khi tìm hiểu về các dịch vụ lưu trữ và chia sẻ tệp tin trên Internet (còn gọi là lưu trữ đám mây), các phát biểu sau đây là Đúng hay Sai?',
+    statements: [
+      { key: 'a', text: 'Dịch vụ Google Drive là sản phẩm của nhà cung cấp Microsoft, còn OneDrive là sản phẩm của Google.', answer: false, explanation: 'Google Drive của Google, còn OneDrive của Microsoft.' },
+      { key: 'b', text: 'Khi đăng kí sử dụng dịch vụ lưu trữ trực tuyến, người dùng sẽ được cấp một không gian nhớ trên Internet gọi là "ổ đĩa trực tuyến".', answer: true, explanation: 'Theo nội dung mục 1, trang 33 SGK Tin học 11.' },
+      { key: 'c', text: 'Trên ổ đĩa trực tuyến, người dùng chỉ có thể tải tệp tin lên từ máy tính cá nhân chứ không thể tạo mới trực tiếp thư mục hay tệp văn bản.', answer: false, explanation: 'Người dùng hoàn toàn có thể tạo mới thư mục, tệp và mở, chỉnh sửa trực tuyến các tệp văn phòng.' },
+      { key: 'd', text: 'Việc lưu trữ dữ liệu trên Internet giúp khắc phục hoàn toàn hạn chế về dung lượng của ổ cứng máy tính và các thiết bị nhớ ngoài như USB.', answer: true, explanation: 'Theo nội dung mở đầu mục 1, trang 32 SGK Tin học 11.' }
+    ]
+  },
+  {
+    id: 'tf-b6-2', type: 'tf', lesson: 'bai6',
+    question: 'Nhóm của bạn Minh cùng nhau làm một bài tập lớn môn Tin học. Minh tạo tệp tin Ke hoach Nhom.docx trên Google Drive cá nhân để quản lí tiến độ và chia sẻ cho các thành viên khác trong nhóm. Xét tính Đúng – Sai của các thao tác và nhận định sau:',
+    statements: [
+      { key: 'a', text: 'Để bắt đầu tải tệp từ máy tính lên Google Drive, Minh cần nháy chuột vào nút lệnh + Mới ở góc trên bên trái màn hình và chọn Tải tệp lên.', answer: true, explanation: 'Theo hướng dẫn Nhiệm vụ 1, trang 34 SGK Tin học 11.' },
+      { key: 'b', text: 'Khi chia sẻ tệp Ke hoach Nhom.docx, nếu Minh chọn chế độ phân quyền "Người xem" thì các bạn trong nhóm vừa có thể đọc nội dung vừa có thể trực tiếp sửa, xóa văn bản trong tệp.', answer: false, explanation: 'Quyền chỉ xem chỉ cho phép xem nội dung, không được nhận xét hay chỉnh sửa.' },
+      { key: 'c', text: 'Nếu Minh muốn các thành viên trong nhóm đóng góp ý kiến vào tệp mà không làm thay đổi nội dung gốc ban đầu, Minh nên cấp quyền "Người nhận xét".', answer: true, explanation: 'Quyền được nhận xét cho phép người được chia sẻ xem và để lại nhận xét/góp ý.' },
+      { key: 'd', text: 'Sau khi đã nhấn nút Gửi để chia sẻ tệp tin cho cả nhóm, Minh không thể thay đổi lại chế độ phân quyền hay hủy bỏ việc chia sẻ đối với tệp tin đó nữa.', answer: false, explanation: 'Chủ sở hữu tệp luôn có thể thay đổi chế độ chia sẻ hoặc hủy bỏ việc chia sẻ bất cứ lúc nào.' }
+    ]
+  },
+  // BÀI 10
+  {
+    id: 'tf-b10-1', type: 'tf', lesson: 'bai10',
+    question: 'Trong công tác quản lí kết quả học tập của học sinh lớp 11A, giáo viên thực hiện ghi chép, chỉnh sửa và tổng hợp dữ liệu điểm. Xét tính Đúng – Sai của các nhận định sau:',
+    statements: [
+      { key: 'a', text: 'Việc giáo viên xóa điểm 0 bị ghi nhầm hoặc sửa lại họ tên bị sai chính tả của học sinh trong sổ điểm được gọi chung là cập nhật dữ liệu.', answer: true, explanation: 'Cập nhật dữ liệu bao gồm các thao tác thêm mới, xoá bỏ và chỉnh sửa dữ liệu.' },
+      { key: 'b', text: 'Việc tìm kiếm và lọc ra danh sách các học sinh có điểm tổng kết môn Toán từ 8,0 trở lên thuộc nhóm công việc cập nhật dữ liệu.', answer: false, explanation: 'Việc tìm kiếm, sắp xếp hay lọc dữ liệu theo tiêu chí được gọi là truy xuất dữ liệu.' },
+      { key: 'c', text: 'Lập bảng thống kê số lượng và tỉ lệ phần trăm học sinh đạt mức Giỏi, Khá, Trung bình, Yếu từ bảng điểm đã có là hoạt động khai thác thông tin.', answer: true, explanation: 'Khai thác thông tin là việc phân tích, thống kê, tính toán từ dữ liệu đã có để thu được thông tin cần thiết.' },
+      { key: 'd', text: 'Mục đích chính của việc lưu trữ dữ liệu trong các bài toán quản lí chỉ là để cất giữ hồ sơ giấy tờ cho đầy đủ, không phục vụ việc ra quyết định.', answer: false, explanation: 'Mục đích chính của quản lí là xử lí thông tin từ dữ liệu lưu trữ để đưa ra các quyết định phù hợp.' }
+    ]
+  },
+  {
+    id: 'tf-b10-2', type: 'tf', lesson: 'bai10',
+    question: 'Trong bối cảnh Cách mạng Công nghiệp 4.0 và hệ thống kết nối vạn vật (IoT), việc thu thập dữ liệu tự động được ứng dụng rộng rãi trong đời sống. Xét tính Đúng – Sai của các phát biểu sau:',
+    statements: [
+      { key: 'a', text: 'Tại các siêu thị lớn, đầu đọc mã vạch quét thông tin trên bao bì sản phẩm giúp tự động lập đơn hàng và lưu trữ dữ liệu doanh thu, tồn kho.', answer: true, explanation: 'Theo nội dung mục 3, trang 52 SGK Tin học 11.' },
+      { key: 'b', text: 'Việc sử dụng công tơ điện tử giúp ngành điện lực tự động nhận chỉ số tiêu thụ điện mà không cần nhân viên đi ghi số thủ công từng nhà hằng tháng.', answer: true, explanation: 'Công tơ điện tử tự động gửi dữ liệu lượng điện tiêu thụ và các thông số kĩ thuật về công ti điện lực.' },
+      { key: 'c', text: 'Dữ liệu gửi về từ công tơ điện tử chỉ dùng để in hóa đơn tiền điện, hoàn toàn không hỗ trợ phát hiện khu vực mất điện hay quá tải.', answer: false, explanation: 'Lợi ích lớn nhất của công tơ điện tử là giúp quản lí kĩ thuật, phát hiện khu vực mất điện hoặc quá tải để xử lí kịp thời.' },
+      { key: 'd', text: 'Thu thập dữ liệu tự động chỉ giúp giảm bớt công sức nhập liệu chứ không cải thiện được chất lượng hay tốc độ ra quyết định quản lí.', answer: false, explanation: 'Thu thập dữ liệu tự động cung cấp khối lượng dữ liệu lớn, chính xác, giúp nâng cao hiệu quả ra quyết định.' }
+    ]
+  },
+  // BÀI 12
+  {
+    id: 'tf-b12-1', type: 'tf', lesson: 'bai12',
+    question: 'Khi tìm hiểu về Hệ quản trị cơ sở dữ liệu (hệ QTCSDL) và các nhóm chức năng của nó, các phát biểu sau đây là Đúng hay Sai?',
+    statements: [
+      { key: 'a', text: 'Một hệ QTCSDL chỉ có thể quản trị duy nhất một cơ sở dữ liệu cụ thể trên hệ thống máy tính.', answer: false, explanation: 'Một hệ QTCSDL có thể quản trị nhiều CSDL khác nhau (theo mục 1a, trang 58 SGK Tin học 11).' },
+      { key: 'b', text: 'Nhóm chức năng định nghĩa dữ liệu cho phép khai báo CSDL, tạo lập, sửa đổi kiến trúc bên trong và cài đặt các ràng buộc toàn vẹn dữ liệu.', answer: true, explanation: 'Theo nội dung mục 1a, trang 58 SGK Tin học 11.' },
+      { key: 'c', text: 'Chức năng kiểm soát quyền truy cập, kiểm soát giao dịch đồng thời và sao lưu dự phòng (backup) thuộc nhóm chức năng bảo mật, an toàn CSDL.', answer: true, explanation: 'Theo nội dung mục 1c, trang 59 SGK Tin học 11.' },
+      { key: 'd', text: 'Các hệ QTCSDL phổ biến hiện nay như MySQL, Oracle, SQL Server, PostgreSQL đều được xây dựng phụ thuộc hoàn toàn vào một ứng dụng quản lí cụ thể.', answer: false, explanation: 'Các chức năng của hệ QTCSDL được xây dựng tổng quát, không phụ thuộc vào CSDL hay ứng dụng cụ thể nào.' }
+    ]
+  },
+  {
+    id: 'tf-b12-2', type: 'tf', lesson: 'bai12',
+    question: 'Một doanh nghiệp có trụ sở chính tại Hà Nội và các chi nhánh tại Đà Nẵng, TP. Hồ Chí Minh, Cần Thơ triển khai hệ thống quản lí dữ liệu. Xét tính Đúng – Sai của các nhận định về Hệ CSDL tập trung và Hệ CSDL phân tán:',
+    statements: [
+      { key: 'a', text: 'Một hệ cơ sở dữ liệu (hệ CSDL) đầy đủ bao gồm ba thành phần: CSDL, hệ QTCSDL và các phần mềm ứng dụng CSDL.', answer: true, explanation: 'Theo nội dung mục 2, trang 61 SGK Tin học 11.' },
+      { key: 'b', text: 'Nếu doanh nghiệp lưu trữ toàn bộ CSDL tập trung trên một máy tính duy nhất tại Hà Nội thì hệ thống đó được gọi là hệ CSDL phân tán.', answer: false, explanation: 'Hệ CSDL mà dữ liệu được lưu trữ tập trung trên một máy tính được gọi là hệ CSDL tập trung.' },
+      { key: 'c', text: 'Trong hệ CSDL phân tán, mỗi chi nhánh lưu trữ một CSDL cục bộ và có thể thực hiện ứng dụng cục bộ hoặc tham gia ứng dụng toàn cục sử dụng dữ liệu của ít nhất hai trạm.', answer: true, explanation: 'Theo nội dung mục 3b, trang 62 SGK Tin học 11.' },
+      { key: 'd', text: 'So với hệ CSDL tập trung, hệ CSDL phân tán dễ dàng mở rộng thêm trạm dữ liệu, nâng cao tính sẵn sàng và độ tin cậy của hệ thống.', answer: true, explanation: 'Theo ưu điểm của hệ CSDL phân tán, trang 63 SGK Tin học 11.' }
+    ]
+  },
+  // BÀI 13
+  {
+    id: 'tf-b13-1', type: 'tf', lesson: 'bai13',
+    question: 'Khi tìm hiểu về mô hình cơ sở dữ liệu quan hệ và các thuật ngữ liên quan (bản ghi, trường, khoá chính, khoá ngoài), các phát biểu sau đây là Đúng hay Sai?',
+    statements: [
+      { key: 'a', text: 'Trong CSDL quan hệ, mỗi hàng của bảng được gọi là một trường (field) thể hiện thuộc tính của đối tượng.', answer: false, explanation: 'Mỗi hàng của bảng là một bản ghi (record), còn mỗi cột mới được gọi là một trường (field).' },
+      { key: 'b', text: 'Khoá chính của một bảng có thể gồm một trường hoặc một nhóm trường mà giá trị của chúng tại các bản ghi không trùng nhau, dùng để xác định duy nhất một bản ghi.', answer: true, explanation: 'Theo khái niệm khoá và khoá chính ở mục 2b, trang 66 SGK Tin học 11.' },
+      { key: 'c', text: 'Trong một bảng dữ liệu, hai bản ghi khác nhau hoàn toàn có thể có giá trị tại trường khoá chính giống hệt nhau.', answer: false, explanation: 'Giá trị tại khoá chính không bao giờ được trùng nhau giữa các bản ghi để đảm bảo xác định duy nhất từng bản ghi.' },
+      { key: 'd', text: 'Khoá ngoài của bảng A là một trường (hoặc nhóm trường) của bảng A nhưng lại đóng vai trò là khoá chính ở một bảng B khác nhằm tạo mối liên kết giữa hai bảng.', answer: true, explanation: 'Theo khái niệm khoá ngoài ở mục 2c, trang 66 SGK Tin học 11.' }
+    ]
+  },
+  {
+    id: 'tf-b13-2', type: 'tf', lesson: 'bai13',
+    question: 'Xét CSDL âm nhạc gồm bốn bảng: Nhạc sĩ (Aid, TenNS), Ca sĩ (Sid, TenCS), Bản nhạc (Mid, Aid, TenBN) và Bản thu âm (Mid, Sid) như đã học. Xét tính Đúng – Sai của các nhận định sau về cấu trúc và dữ liệu của CSDL này:',
+    statements: [
+      { key: 'a', text: 'Ở bảng Bản nhạc, trường Mid đóng vai trò là khoá chính, còn trường Aid là khoá ngoài dùng để liên kết với bảng Nhạc sĩ.', answer: true, explanation: 'Mid xác định duy nhất mỗi bản nhạc (khoá chính), còn Aid là khoá chính của bảng Nhạc sĩ nên là khoá ngoài của bảng Bản nhạc.' },
+      { key: 'b', text: 'Việc tách dữ liệu thành 4 bảng riêng biệt thay vì gộp chung vào một bảng duy nhất giúp hạn chế dư thừa dữ liệu và tránh lỗi không nhất quán khi chỉnh sửa tên ca sĩ hay nhạc sĩ.', answer: true, explanation: 'Theo phân tích ở mục 2d, trang 67 SGK Tin học 11.' },
+      { key: 'c', text: 'Để biết được tên ca sĩ thể hiện của từng bản thu âm, ta thực hiện liên kết (join) bảng Bản thu âm với bảng Ca sĩ thông qua trường chung Mid.', answer: false, explanation: 'Bảng Bản thu âm và bảng Ca sĩ liên kết với nhau qua trường chung Sid (mã ca sĩ), không phải Mid.' },
+      { key: 'd', text: 'Việc xác định kiểu dữ liệu phù hợp cho từng trường (ví dụ số nguyên, ngày tháng, xâu kí tự) giúp tiết kiệm dung lượng lưu trữ và kiểm soát tính đúng đắn về lôgic khi nhập dữ liệu.', answer: true, explanation: 'Theo mục đích xác định kiểu dữ liệu ở mục 2e, trang 68 SGK Tin học 11.' }
+    ]
+  }
+];
+
+/* =========================================================
+   STATE & STORAGE
+   ========================================================= */
+const STORAGE_KEY = 'tin11_ck1_study_v1';
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+const defaultProgress = () => ({
+  theme: 'light',
+  results: {},      // { [qId]: { correct: boolean, scoreRatio: 0..1 } }
+  bookmarks: {},    // { [qId]: true }
+  masteredFc: {},   // { [qId]: true }
+  examHistory: []   // [{ date, preset, score10, mcqRight, mcqTotal, tfPoints, tfMax, timeUsed }]
+});
+
+let store = loadStore();
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultProgress();
+    const parsed = JSON.parse(raw);
+    return { ...defaultProgress(), ...parsed };
+  } catch (e) {
+    return defaultProgress();
+  }
+}
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  } catch (e) {
+    // ignore storage errors in restricted environments
+  }
+}
+
+/* =========================================================
+   APP STATE
+   ========================================================= */
+let activeView = 'dashboard';
+let lessonChartInstance = null;
+
+// Practice state
+let practiceList = [];
+let practiceIdx = 0;
+let practiceSessionAnswers = {}; // { [qId]: { selected, submitted, optionOrder } }
+
+// Exam state
+let examState = {
+  active: false,
+  preset: 'full',
+  questions: [],
+  optionOrders: {},
+  answers: {},      // mcq: number (orig idx), tf: { a: bool, b: bool, ... }
+  flags: {},
+  currentIdx: 0,
+  totalSeconds: 45 * 60,
+  remainingSeconds: 45 * 60,
+  timerId: null,
+  lastResult: null,
+  reviewFilter: 'all'
+};
+
+// Flashcard state
+let fcList = [...QUESTIONS];
+let fcIdx = 0;
+let fcFlipped = false;
+
+// Bank state
+let bankShowAnswers = true;
+
+// Modal callback
+let modalConfirmHandler = null;
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function getLessonObj(id) {
+  return LESSONS.find(l => l.id === id) || LESSONS[0];
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function tfScoreRatio(correctCount) {
+  if (correctCount === 4) return 1.0;
+  if (correctCount === 3) return 0.5;
+  if (correctCount === 2) return 0.25;
+  if (correctCount === 1) return 0.1;
+  return 0;
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  const txt = document.getElementById('toastText');
+  txt.textContent = msg;
+  toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+  clearTimeout(toast._tid);
+  toast._tid = setTimeout(() => {
+    toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+  }, 2400);
+}
+
+function openModal(title, message, onConfirm, confirmLabel = 'Xác nhận') {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMessage').textContent = message;
+  document.getElementById('modalConfirmBtn').textContent = confirmLabel;
+  modalConfirmHandler = onConfirm;
+  document.getElementById('appModal').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('appModal').classList.add('hidden');
+  modalConfirmHandler = null;
+}
+
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
+/* =========================================================
+   THEME & NAVIGATION
+   ========================================================= */
+function applyTheme() {
+  if (store.theme === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+  if (activeView === 'dashboard') {
+    renderLessonChart();
+  }
+}
+
+function switchView(view) {
+  if (examState.active && view !== 'exam') {
+    openModal(
+      'Đang trong giờ thi thử',
+      'Bạn đang làm bài thi thử. Nếu rời khỏi đây bài làm hiện tại sẽ bị hủy. Bạn có chắc chắn muốn rời đi?',
+      () => {
+        stopExamTimer();
+        examState.active = false;
+        performSwitchView(view);
+      },
+      'Rời phòng thi'
+    );
+    return;
+  }
+  performSwitchView(view);
+}
+
+function performSwitchView(view) {
+  activeView = view;
+  ['dashboard', 'practice', 'exam', 'flashcards', 'bank'].forEach(v => {
+    document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+  });
+
+  document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
+    const isAct = btn.dataset.nav === view;
+    btn.classList.toggle('tab-active', isAct);
+    if (!isAct) {
+      btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-200/70', 'dark:hover:bg-slate-700/60');
+    } else {
+      btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-200/70', 'dark:hover:bg-slate-700/60');
+    }
+  });
+
+  document.getElementById('mobileNav').classList.add('hidden');
+
+  if (view === 'dashboard') renderDashboard();
+  if (view === 'practice') {
+    if (practiceList.length === 0) buildPracticeSession();
+    else renderPractice();
+  }
+  if (view === 'exam') renderExamView();
+  if (view === 'flashcards') renderFlashcard();
+  if (view === 'bank') renderBank();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  refreshIcons();
+}
+
+/* =========================================================
+   VIEW 1: DASHBOARD
+   ========================================================= */
+function renderDashboard() {
+  const total = QUESTIONS.length;
+  const attemptedIds = Object.keys(store.results);
+  const attempted = attemptedIds.length;
+  const perfectCount = attemptedIds.filter(id => store.results[id].correct).length;
+  const wrongCount = attemptedIds.filter(id => !store.results[id].correct).length;
+  const bookmarkedCount = Object.keys(store.bookmarks).filter(id => store.bookmarks[id]).length;
+  const accuracy = attempted > 0 ? Math.round((perfectCount / attempted) * 100) : 0;
+
+  document.getElementById('statAttempted').textContent = `${attempted}/${total}`;
+  document.getElementById('statProgressBar').style.width = `${Math.round((attempted / total) * 100)}%`;
+  document.getElementById('statAccuracy').textContent = `${accuracy}%`;
+  document.getElementById('statCorrectSub').textContent = `${perfectCount} câu đạt điểm tối đa`;
+  document.getElementById('statWrong').textContent = wrongCount;
+  document.getElementById('statBookmarked').textContent = bookmarkedCount;
+
+  renderLessonChart();
+  renderExamHistory();
+  renderLessonGrid();
+  refreshIcons();
+}
+
+function renderLessonChart() {
+  const ctx = document.getElementById('lessonChart');
+  if (!ctx || typeof Chart === 'undefined') return;
+
+  const isDark = document.documentElement.classList.contains('dark');
+  const labels = LESSONS.map(l => l.short);
+  const dataVals = LESSONS.map(l => {
+    const qs = QUESTIONS.filter(q => q.lesson === l.id);
+    if (qs.length === 0) return 0;
+    const sum = qs.reduce((acc, q) => acc + (store.results[q.id]?.scoreRatio || 0), 0);
+    return Math.round((sum / qs.length) * 100);
+  });
+
+  if (lessonChartInstance) {
+    lessonChartInstance.destroy();
+  }
+
+  lessonChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Mức độ nắm vững (%)',
+        data: dataVals,
+        backgroundColor: dataVals.map(v => v >= 80 ? '#10b981' : v >= 50 ? '#6366f1' : '#94a3b8'),
+        borderRadius: 8,
+        maxBarThickness: 38
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => `Đạt ${c.raw}% kiến thức`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          ticks: {
+            color: isDark ? '#94a3b8' : '#64748b',
+            callback: v => v + '%'
+          },
+          grid: { color: isDark ? 'rgba(148,163,184,0.1)' : 'rgba(148,163,184,0.2)' }
+        },
+        x: {
+          ticks: { color: isDark ? '#cbd5e1' : '#334155', font: { weight: '600' } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+function renderExamHistory() {
+  const container = document.getElementById('examHistoryList');
+  const countEl = document.getElementById('examHistoryCount');
+  const hist = store.examHistory || [];
+  countEl.textContent = `${hist.length} lượt`;
+
+  if (hist.length === 0) {
+    container.innerHTML = `
+      <div class="text-center py-8 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700">
+        <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Chưa có lịch sử thi thử</p>
+        <p class="text-xs text-slate-400 mt-1">Thử sức ngay với một đề thi thử để theo dõi tiến bộ của bạn.</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = hist.slice(0, 10).map(item => {
+    const badgeColor = item.score10 >= 8 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300'
+      : item.score10 >= 5 ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300'
+      : 'bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300';
+    return `
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">${item.preset === 'full' ? 'Đề tổng ôn đầy đủ' : 'Đề chuẩn thi nhanh'}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${item.date} · ${item.timeUsed}</div>
+        </div>
+        <div class="px-3 py-1 rounded-lg font-extrabold text-sm shrink-0 ${badgeColor}">${item.score10.toFixed(2)} đ</div>
+      </div>`;
+  }).join('');
+}
+
+function renderLessonGrid() {
+  const grid = document.getElementById('lessonGrid');
+  grid.innerHTML = LESSONS.map(l => {
+    const qs = QUESTIONS.filter(q => q.lesson === l.id);
+    const mcqC = qs.filter(q => q.type === 'mcq').length;
+    const tfC = qs.filter(q => q.type === 'tf').length;
+    const doneC = qs.filter(q => store.results[q.id]?.correct).length;
+    const pct = qs.length ? Math.round((doneC / qs.length) * 100) : 0;
+
+    return `
+      <button type="button" data-open-lesson="${l.id}" class="lesson-card text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${l.short}</span>
+            <i data-lucide="${l.icon}" class="w-4 h-4 text-slate-400 group-hover:text-indigo-500 transition-colors"></i>
+          </div>
+          <h3 class="font-bold text-sm leading-snug text-slate-800 dark:text-slate-100 line-clamp-2">${l.title}</h3>
+          <div class="mt-2 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>${mcqC} TN</span>
+            ${tfC > 0 ? `<span>·</span><span>${tfC} Đúng/Sai</span>` : ''}
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex justify-between text-[11px] font-semibold mb-1">
+            <span class="text-slate-500 dark:text-slate-400">Đạt chuẩn</span>
+            <span class="text-indigo-600 dark:text-indigo-400">${doneC}/${qs.length}</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-indigo-600 rounded-full transition-all" style="width:${pct}%"></div>
+          </div>
+        </div>
+      </button>`;
+  }).join('');
+
+  grid.querySelectorAll('.lesson-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('practiceLessonFilter').value = btn.dataset.openLesson;
+      document.getElementById('practiceTypeFilter').value = 'all';
+      document.getElementById('practiceStatusFilter').value = 'all';
+      buildPracticeSession();
+      performSwitchView('practice');
+    });
+  });
+}
+
+/* =========================================================
+   VIEW 2: PRACTICE MODE
+   ========================================================= */
+function buildPracticeSession() {
+  const lesson = document.getElementById('practiceLessonFilter').value;
+  const type = document.getElementById('practiceTypeFilter').value;
+  const status = document.getElementById('practiceStatusFilter').value;
+  const shuffleQ = document.getElementById('practiceShuffleQ').checked;
+  const shuffleOpt = document.getElementById('practiceShuffleOpt').checked;
+
+  let list = QUESTIONS.filter(q => {
+    if (lesson !== 'all' && q.lesson !== lesson) return false;
+    if (type !== 'all' && q.type !== type) return false;
+    if (status === 'unanswered' && store.results[q.id]) return false;
+    if (status === 'wrong' && (!store.results[q.id] || store.results[q.id].correct)) return false;
+    if (status === 'bookmarked' && !store.bookmarks[q.id]) return false;
+    return true;
+  });
+
+  if (shuffleQ) list = shuffleArray(list);
+
+  practiceList = list;
+  practiceIdx = 0;
+  practiceSessionAnswers = {};
+  practiceList.forEach(q => {
+    if (q.type === 'mcq') {
+      practiceSessionAnswers[q.id] = {
+        selected: null,
+        submitted: false,
+        optionOrder: shuffleOpt ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3]
+      };
+    } else {
+      practiceSessionAnswers[q.id] = {
+        selected: {},
+        submitted: false
+      };
+    }
+  });
+
+  renderPractice();
+}
+
+function renderPractice() {
+  const badge = document.getElementById('practiceCountBadge');
+  badge.textContent = `${practiceList.length} câu`;
+
+  const card = document.getElementById('practiceCardContainer');
+  const palette = document.getElementById('practicePalette');
+
+  if (practiceList.length === 0) {
+    card.innerHTML = `
+      <div class="text-center py-12 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto">
+          <i data-lucide="inbox" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-bold text-base">Không có câu hỏi nào khớp bộ lọc</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Hãy thử chọn lại bài học hoặc trạng thái khác.</p>
+        <button id="resetPracticeFilterBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Hiện tất cả câu hỏi</button>
+      </div>`;
+    palette.innerHTML = '';
+    const rbtn = document.getElementById('resetPracticeFilterBtn');
+    if (rbtn) {
+      rbtn.addEventListener('click', () => {
+        document.getElementById('practiceLessonFilter').value = 'all';
+        document.getElementById('practiceTypeFilter').value = 'all';
+        document.getElementById('practiceStatusFilter').value = 'all';
+        buildPracticeSession();
+      });
+    }
+    refreshIcons();
+    return;
+  }
+
+  const q = practiceList[practiceIdx];
+  const ans = practiceSessionAnswers[q.id];
+  const lessonObj = getLessonObj(q.lesson);
+  const isBookmarked = !!store.bookmarks[q.id];
+
+  let bodyHtml = '';
+  if (q.type === 'mcq') {
+    const optsHtml = ans.optionOrder.map((origIdx, dispIdx) => {
+      const optText = q.options[origIdx];
+      let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30';
+      let badgeCls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      if (ans.submitted) {
+        if (origIdx === q.answer) {
+          cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
+          badgeCls = 'bg-emerald-600 text-white';
+        } else if (ans.selected === origIdx) {
+          cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
+          badgeCls = 'bg-rose-600 text-white';
+        } else {
+          cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+        }
+      }
+      return `
+        <button type="button" data-mcq-opt="${origIdx}" ${ans.submitted ? 'disabled' : ''} class="practice-mcq-opt w-full text-left p-3.5 rounded-xl border-2 transition-all flex items-start gap-3 ${cls}">
+          <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 ${badgeCls}">${LETTERS[dispIdx]}</span>
+          <span class="text-sm sm:text-base pt-0.5 leading-snug">${escapeHtml(optText)}</span>
+        </button>`;
+    }).join('');
+
+    bodyHtml = `
+      <div class="space-y-2.5 mt-5">${optsHtml}</div>
+      ${ans.submitted ? `
+        <div class="mt-5 p-4 rounded-xl ${ans.selected === q.answer ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800'}">
+          <div class="font-bold text-sm mb-1 ${ans.selected === q.answer ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+            ${ans.selected === q.answer ? 'Chính xác!' : 'Chưa đúng rồi!'}
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</p>
+        </div>` : ''}
+    `;
+  } else {
+    // True / False 4 statements
+    const allChosen = q.statements.every(st => typeof ans.selected[st.key] === 'boolean');
+    let correctCount = 0;
+    if (ans.submitted) {
+      correctCount = q.statements.filter(st => ans.selected[st.key] === st.answer).length;
+    }
+
+    const stmtsHtml = q.statements.map(st => {
+      const val = ans.selected[st.key];
+      const isRight = ans.submitted && val === st.answer;
+      const boxCls = !ans.submitted
+        ? 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40'
+        : isRight
+          ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30'
+          : 'border-rose-300 dark:border-rose-800 bg-rose-50/60 dark:bg-rose-950/30';
+
+      const btnT = val === true
+        ? 'bg-indigo-600 text-white border-indigo-600'
+        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+      const btnF = val === false
+        ? 'bg-indigo-600 text-white border-indigo-600'
+        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+
+      return `
+        <div class="p-3.5 rounded-xl border ${boxCls} space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="text-sm leading-relaxed">
+              <strong class="text-indigo-600 dark:text-indigo-400 mr-1">${st.key})</strong> ${escapeHtml(st.text)}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-tf-key="${st.key}" data-tf-val="true" ${ans.submitted ? 'disabled' : ''} class="practice-tf-btn px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors ${btnT}">Đúng</button>
+              <button type="button" data-tf-key="${st.key}" data-tf-val="false" ${ans.submitted ? 'disabled' : ''} class="practice-tf-btn px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors ${btnF}">Sai</button>
+            </div>
+          </div>
+          ${ans.submitted ? `
+            <div class="text-xs pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center gap-2">
+              <span class="font-bold ${isRight ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                ${isRight ? '✓ Chính xác' : `✗ Đáp án đúng: ${st.answer ? 'Đúng' : 'Sai'}`}
+              </span>
+              <span class="text-slate-600 dark:text-slate-300">— ${escapeHtml(st.explanation)}</span>
+            </div>` : ''}
+        </div>`;
+    }).join('');
+
+    bodyHtml = `
+      <div class="space-y-3 mt-5">${stmtsHtml}</div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        ${!ans.submitted ? `
+          <button id="practiceCheckTfBtn" type="button" ${allChosen ? '' : 'disabled'} class="px-5 py-2.5 rounded-xl font-bold text-sm transition-colors ${allChosen ? 'bg-indigo-600 hover:bg-indigo-700 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'}">
+            Kiểm tra 4 ý Đúng / Sai
+          </button>` : `
+          <div class="px-4 py-2 rounded-xl text-sm font-bold ${correctCount === 4 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'}">
+            Đúng ${correctCount}/4 ý · Đạt ${Math.round(tfScoreRatio(correctCount) * 100)}% số điểm câu
+          </div>`}
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${lessonObj.short}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">${q.type === 'mcq' ? 'Trắc nghiệm' : 'Đúng / Sai'}</span>
+        <span class="text-xs font-bold text-slate-400">Câu ${practiceIdx + 1}/${practiceList.length}</span>
+      </div>
+      <button id="practiceBookmarkBtn" type="button" class="px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-colors ${isBookmarked ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+        <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-400' : ''}"></i> ${isBookmarked ? 'Đã đánh dấu' : 'Đánh dấu'}
+      </button>
+    </div>
+
+    <h3 class="text-base sm:text-lg font-bold mt-4 leading-relaxed">${escapeHtml(q.question)}</h3>
+    ${bodyHtml}
+
+    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <button id="practicePrevBtn" type="button" ${practiceIdx === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold flex items-center gap-1 ${practiceIdx === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
+      </button>
+      <button id="practiceNextBtn" type="button" ${practiceIdx === practiceList.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1 ${practiceIdx === practiceList.length - 1 ? 'opacity-40 cursor-not-allowed' : ''}">
+        Câu tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  `;
+
+  // Bind question listeners
+  card.querySelectorAll('.practice-mcq-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const origIdx = Number(btn.dataset.mcqOpt);
+      ans.selected = origIdx;
+      ans.submitted = true;
+      const isRight = origIdx === q.answer;
+      store.results[q.id] = { correct: isRight, scoreRatio: isRight ? 1 : 0 };
+      saveStore();
+      renderPractice();
+    });
+  });
+
+  card.querySelectorAll('.practice-tf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ans.selected[btn.dataset.tfKey] = btn.dataset.tfVal === 'true';
+      renderPractice();
+    });
+  });
+
+  const checkTfBtn = document.getElementById('practiceCheckTfBtn');
+  if (checkTfBtn) {
+    checkTfBtn.addEventListener('click', () => {
+      ans.submitted = true;
+      const rightC = q.statements.filter(st => ans.selected[st.key] === st.answer).length;
+      const ratio = tfScoreRatio(rightC);
+      store.results[q.id] = { correct: rightC === 4, scoreRatio: ratio };
+      saveStore();
+      renderPractice();
+    });
+  }
+
+  document.getElementById('practiceBookmarkBtn').addEventListener('click', () => {
+    store.bookmarks[q.id] = !store.bookmarks[q.id];
+    if (!store.bookmarks[q.id]) delete store.bookmarks[q.id];
+    saveStore();
+    showToast(store.bookmarks[q.id] ? 'Đã đánh dấu câu hỏi cần ôn' : 'Đã bỏ đánh dấu câu hỏi');
+    renderPractice();
+  });
+
+  document.getElementById('practicePrevBtn').addEventListener('click', () => {
+    if (practiceIdx > 0) { practiceIdx--; renderPractice(); }
+  });
+  document.getElementById('practiceNextBtn').addEventListener('click', () => {
+    if (practiceIdx < practiceList.length - 1) { practiceIdx++; renderPractice(); }
+  });
+
+  // Render Palette
+  palette.innerHTML = practiceList.map((item, idx) => {
+    const a = practiceSessionAnswers[item.id];
+    const bm = !!store.bookmarks[item.id];
+    let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+    if (a && a.submitted) {
+      let ok = false;
+      if (item.type === 'mcq') ok = a.selected === item.answer;
+      else ok = item.statements.every(st => a.selected[st.key] === st.answer);
+      cls = ok ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+    } else if (bm) {
+      cls = 'bg-amber-400 text-slate-900';
+    }
+    const ring = idx === practiceIdx ? 'ring-2 ring-indigo-600 ring-offset-2 dark:ring-offset-slate-900' : '';
+    return `<button type="button" data-p-idx="${idx}" class="h-9 rounded-lg text-xs font-bold transition-all ${cls} ${ring}">${idx + 1}</button>`;
+  }).join('');
+
+  palette.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      practiceIdx = Number(b.dataset.pIdx);
+      renderPractice();
+    });
+  });
+
+  refreshIcons();
+}
+
+/* =========================================================
+   VIEW 3: MOCK EXAM MODE
+   ========================================================= */
+function renderExamView() {
+  document.getElementById('examSetupPanel').classList.toggle('hidden', examState.active || !!examState.lastResult);
+  document.getElementById('examActivePanel').classList.toggle('hidden', !examState.active);
+  document.getElementById('examResultPanel').classList.toggle('hidden', examState.active || !examState.lastResult);
+}
+
+function startExam() {
+  const preset = document.querySelector('input[name="examPreset"]:checked').value;
+  const doShuffle = document.getElementById('examShuffleToggle').checked;
+
+  let mcqs = QUESTIONS.filter(q => q.type === 'mcq');
+  let tfs = QUESTIONS.filter(q => q.type === 'tf');
+
+  if (doShuffle) {
+    mcqs = shuffleArray(mcqs);
+    tfs = shuffleArray(tfs);
+  }
+
+  if (preset === 'standard') {
+    mcqs = mcqs.slice(0, 16);
+    tfs = tfs.slice(0, 4);
+  }
+
+  const allQs = [...mcqs, ...tfs];
+  const optionOrders = {};
+  allQs.forEach(q => {
+    if (q.type === 'mcq') {
+      optionOrders[q.id] = doShuffle ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3];
+    }
+  });
+
+  stopExamTimer();
+  const totalSec = preset === 'full' ? 45 * 60 : 25 * 60;
+  examState = {
+    active: true,
+    preset,
+    questions: allQs,
+    optionOrders,
+    answers: {},
+    flags: {},
+    currentIdx: 0,
+    totalSeconds: totalSec,
+    remainingSeconds: totalSec,
+    timerId: null,
+    lastResult: null,
+    reviewFilter: 'all'
+  };
+
+  renderExamView();
+  renderExamQuestion();
+  startExamTimer();
+}
+
+function startExamTimer() {
+  stopExamTimer();
+  updateExamTimerUI();
+  examState.timerId = setInterval(() => {
+    examState.remainingSeconds--;
+    updateExamTimerUI();
+    if (examState.remainingSeconds <= 0) {
+      stopExamTimer();
+      showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.');
+      submitExam();
+    }
+  }, 1000);
+}
+
+function stopExamTimer() {
+  if (examState.timerId) {
+    clearInterval(examState.timerId);
+    examState.timerId = null;
+  }
+}
+
+function updateExamTimerUI() {
+  const txt = document.getElementById('examTimerText');
+  const box = document.getElementById('examTimerBox');
+  txt.textContent = formatTime(examState.remainingSeconds);
+  if (examState.remainingSeconds <= 300) {
+    box.className = 'px-3.5 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 font-mono font-bold text-base flex items-center gap-2 animate-pulse';
+  } else {
+    box.className = 'px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-mono font-bold text-base flex items-center gap-2';
+  }
+}
+
+function isExamQuestionAnswered(q) {
+  const a = examState.answers[q.id];
+  if (q.type === 'mcq') return typeof a === 'number';
+  return a && q.statements.every(st => typeof a[st.key] === 'boolean');
+}
+
+function renderExamQuestion() {
+  const qs = examState.questions;
+  const q = qs[examState.currentIdx];
+  const lessonObj = getLessonObj(q.lesson);
+  const flagged = !!examState.flags[q.id];
+
+  const answeredCount = qs.filter(isExamQuestionAnswered).length;
+  document.getElementById('examAnsweredCount').textContent = `${answeredCount}/${qs.length}`;
+
+  let contentHtml = '';
+  if (q.type === 'mcq') {
+    const order = examState.optionOrders[q.id];
+    const selected = examState.answers[q.id];
+    contentHtml = `<div class="space-y-2.5 mt-5">` + order.map((origIdx, dispIdx) => {
+      const isSel = selected === origIdx;
+      return `
+        <button type="button" data-exam-mcq="${origIdx}" class="exam-mcq-opt w-full text-left p-3.5 rounded-xl border-2 transition-all flex items-start gap-3 ${isSel ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+          <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 ${isSel ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${LETTERS[dispIdx]}</span>
+          <span class="text-sm sm:text-base pt-0.5 leading-snug">${escapeHtml(q.options[origIdx])}</span>
+        </button>`;
+    }).join('') + `</div>`;
+  } else {
+    const ansObj = examState.answers[q.id] || {};
+    contentHtml = `<div class="space-y-3 mt-5">` + q.statements.map(st => {
+      const val = ansObj[st.key];
+      return `
+        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="text-sm leading-relaxed">
+            <strong class="text-indigo-600 dark:text-indigo-400 mr-1">${st.key})</strong> ${escapeHtml(st.text)}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-exam-tf-key="${st.key}" data-exam-tf-val="true" class="exam-tf-btn px-3.5 py-1.5 rounded-lg border text-xs font-bold transition-colors ${val === true ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">Đúng</button>
+            <button type="button" data-exam-tf-key="${st.key}" data-exam-tf-val="false" class="exam-tf-btn px-3.5 py-1.5 rounded-lg border text-xs font-bold transition-colors ${val === false ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">Sai</button>
+          </div>
+        </div>`;
+    }).join('') + `</div>`;
+  }
+
+  const container = document.getElementById('examQuestionContainer');
+  container.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${q.type === 'mcq' ? 'Phần 1 · Trắc nghiệm' : 'Phần 2 · Đúng / Sai'}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">${lessonObj.short}</span>
+        <span class="text-xs font-bold text-slate-400">Câu ${examState.currentIdx + 1}/${qs.length}</span>
+      </div>
+      <button id="examFlagBtn" type="button" class="px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 ${flagged ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+        <i data-lucide="flag" class="w-3.5 h-3.5"></i> ${flagged ? 'Đã gắn cờ' : 'Gắn cờ xem lại'}
+      </button>
+    </div>
+
+    <h3 class="text-base sm:text-lg font-bold mt-4 leading-relaxed">${escapeHtml(q.question)}</h3>
+    ${contentHtml}
+
+    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <button id="examPrevBtn" type="button" ${examState.currentIdx === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold flex items-center gap-1 ${examState.currentIdx === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
+      </button>
+      <button id="examNextBtn" type="button" ${examState.currentIdx === qs.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1 ${examState.currentIdx === qs.length - 1 ? 'opacity-40 cursor-not-allowed' : ''}">
+        Câu tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  `;
+
+  container.querySelectorAll('.exam-mcq-opt').forEach(b => {
+    b.addEventListener('click', () => {
+      examState.answers[q.id] = Number(b.dataset.examMcq);
+      renderExamQuestion();
+    });
+  });
+
+  container.querySelectorAll('.exam-tf-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      if (!examState.answers[q.id]) examState.answers[q.id] = {};
+      examState.answers[q.id][b.dataset.examTfKey] = b.dataset.examTfVal === 'true';
+      renderExamQuestion();
+    });
+  });
+
+  document.getElementById('examFlagBtn').addEventListener('click', () => {
+    examState.flags[q.id] = !examState.flags[q.id];
+    renderExamQuestion();
+  });
+
+  document.getElementById('examPrevBtn').addEventListener('click', () => {
+    if (examState.currentIdx > 0) { examState.currentIdx--; renderExamQuestion(); }
+  });
+  document.getElementById('examNextBtn').addEventListener('click', () => {
+    if (examState.currentIdx < qs.length - 1) { examState.currentIdx++; renderExamQuestion(); }
+  });
+
+  // Render Palettes
+  const pMcq = document.getElementById('examPaletteMcq');
+  const pTf = document.getElementById('examPaletteTf');
+  pMcq.innerHTML = '';
+  pTf.innerHTML = '';
+
+  qs.forEach((item, idx) => {
+    const done = isExamQuestionAnswered(item);
+    const fl = !!examState.flags[item.id];
+    let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+    if (fl) cls = 'bg-amber-400 text-slate-900';
+    else if (done) cls = 'bg-indigo-600 text-white';
+    const ring = idx === examState.currentIdx ? 'ring-2 ring-indigo-600 ring-offset-2 dark:ring-offset-slate-900' : '';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `h-9 rounded-lg text-xs font-bold transition-all ${cls} ${ring}`;
+    btn.textContent = idx + 1;
+    btn.addEventListener('click', () => {
+      examState.currentIdx = idx;
+      renderExamQuestion();
+    });
+    (item.type === 'mcq' ? pMcq : pTf).appendChild(btn);
+  });
+
+  refreshIcons();
+}
+
+function submitExam() {
+  stopExamTimer();
+  examState.active = false;
+
+  const qs = examState.questions;
+  const mcqs = qs.filter(q => q.type === 'mcq');
+  const tfs = qs.filter(q => q.type === 'tf');
+
+  let mcqRight = 0;
+  mcqs.forEach(q => {
+    const ok = examState.answers[q.id] === q.answer;
+    if (ok) mcqRight++;
+    store.results[q.id] = { correct: ok, scoreRatio: ok ? 1 : 0 };
+  });
+
+  let tfRatioSum = 0;
+  tfs.forEach(q => {
+    const ansObj = examState.answers[q.id] || {};
+    const rightC = q.statements.filter(st => ansObj[st.key] === st.answer).length;
+    const ratio = tfScoreRatio(rightC);
+    tfRatioSum += ratio;
+    store.results[q.id] = { correct: rightC === 4, scoreRatio: ratio };
+  });
+
+  // Scoring out of 10: Part 1 = 6.0 pts, Part 2 = 4.0 pts
+  const mcqPts = mcqs.length ? (mcqRight / mcqs.length) * 6.0 : 0;
+  const tfPts = tfs.length ? (tfRatioSum / tfs.length) * 4.0 : 0;
+  const score10 = Number((mcqPts + tfPts).toFixed(2));
+  const timeUsed = formatTime(examState.totalSeconds - examState.remainingSeconds);
+
+  const now = new Date();
+  const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+  const resultRecord = {
+    date: dateStr,
+    preset: examState.preset,
+    score10,
+    mcqRight,
+    mcqTotal: mcqs.length,
+    mcqPts: Number(mcqPts.toFixed(2)),
+    tfPts: Number(tfPts.toFixed(2)),
+    tfTotal: tfs.length,
+    timeUsed
+  };
+
+  store.examHistory.unshift(resultRecord);
+  if (store.examHistory.length > 20) store.examHistory.pop();
+  saveStore();
+
+  examState.lastResult = resultRecord;
+  examState.reviewFilter = 'all';
+
+  renderExamView();
+  renderExamResult();
+
+  if (score10 >= 8.0 && typeof confetti === 'function') {
+    confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+  }
+}
+
+function renderExamResult() {
+  const r = examState.lastResult;
+  if (!r) return;
+
+  document.getElementById('resultScore10').textContent = r.score10.toFixed(2);
+  document.getElementById('resultMcqScore').textContent = `${r.mcqRight}/${r.mcqTotal} câu (${r.mcqPts.toFixed(2)}đ / 6đ)`;
+  document.getElementById('resultTfScore').textContent = `${r.tfPts.toFixed(2)}đ / 4đ`;
+  document.getElementById('resultTimeUsed').textContent = r.timeUsed;
+
+  const praise = r.score10 >= 9 ? 'Xuất sắc! Bạn đã sẵn sàng chinh phục điểm 10!'
+    : r.score10 >= 8 ? 'Rất tốt! Kiến thức nền tảng rất vững.'
+    : r.score10 >= 6.5 ? 'Khá tốt! Xem lại các câu sai bên dưới để tối ưu điểm.'
+    : 'Cần ôn tập thêm nhé! Hãy xem kĩ giải thích từng câu bên dưới.';
+  document.getElementById('resultTitle').textContent = r.score10 >= 8 ? 'Kết quả ấn tượng!' : 'Hoàn thành bài thi thử';
+  document.getElementById('resultSubtitle').textContent = praise;
+
+  document.querySelectorAll('.review-filter-btn').forEach(btn => {
+    const isAct = btn.dataset.reviewFilter === examState.reviewFilter;
+    btn.className = `review-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold ${isAct ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`;
+  });
+
+  const listEl = document.getElementById('examReviewList');
+  const items = examState.questions.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+    if (examState.reviewFilter === 'all') return true;
+    if (q.type === 'mcq') return examState.answers[q.id] !== q.answer;
+    const ansObj = examState.answers[q.id] || {};
+    return !q.statements.every(st => ansObj[st.key] === st.answer);
+  });
+
+  if (items.length === 0) {
+    listEl.innerHTML = `<div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-6 text-center text-emerald-700 dark:text-emerald-300 font-semibold">Tuyệt vời! Bạn không làm sai câu nào.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = items.map(({ q, idx }) => {
+    const lessonObj = getLessonObj(q.lesson);
+    if (q.type === 'mcq') {
+      const sel = examState.answers[q.id];
+      const ok = sel === q.answer;
+      const order = examState.optionOrders[q.id];
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'} shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Câu ${idx + 1} · ${lessonObj.short}</span>
+            <span class="text-xs font-bold ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '✓ Đúng' : (typeof sel === 'number' ? '✗ Sai' : '✗ Bỏ trống')}</span>
+          </div>
+          <div class="font-bold text-sm sm:text-base">${escapeHtml(q.question)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+            ${order.map((origIdx, dIdx) => {
+              let c = 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700';
+              if (origIdx === q.answer) c = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 font-semibold text-emerald-800 dark:text-emerald-200';
+              else if (origIdx === sel) c = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-800 dark:text-rose-200';
+              return `<div class="p-2.5 rounded-xl border ${c}"><strong>${LETTERS[dIdx]}.</strong> ${escapeHtml(q.options[origIdx])}</div>`;
+            }).join('')}
+          </div>
+          <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
+            <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}
+          </div>
+        </div>`;
+    } else {
+      const ansObj = examState.answers[q.id] || {};
+      const rightC = q.statements.filter(st => ansObj[st.key] === st.answer).length;
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border ${rightC === 4 ? 'border-emerald-200 dark:border-emerald-900' : 'border-amber-200 dark:border-amber-900'} shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Câu ${idx + 1} (Đúng/Sai) · ${lessonObj.short}</span>
+            <span class="text-xs font-bold ${rightC === 4 ? 'text-emerald-600' : 'text-amber-600'}">Đúng ${rightC}/4 ý (${Math.round(tfScoreRatio(rightC) * 100)}%)</span>
+          </div>
+          <div class="font-bold text-sm sm:text-base">${escapeHtml(q.question)}</div>
+          <div class="space-y-2">
+            ${q.statements.map(st => {
+              const userV = ansObj[st.key];
+              const ok = userV === st.answer;
+              const userTxt = typeof userV === 'boolean' ? (userV ? 'Đúng' : 'Sai') : 'Chưa chọn';
+              return `
+                <div class="p-3 rounded-xl border text-xs sm:text-sm ${ok ? 'border-emerald-200 bg-emerald-50/50 dark:border-emerald-900 dark:bg-emerald-950/30' : 'border-rose-200 bg-rose-50/50 dark:border-rose-900 dark:bg-rose-950/30'}">
+                  <div><strong>${st.key})</strong> ${escapeHtml(st.text)}</div>
+                  <div class="mt-1.5 flex flex-wrap gap-3 text-xs">
+                    <span>Bạn chọn: <strong>${userTxt}</strong></span>
+                    <span class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} font-bold">Đáp án: ${st.answer ? 'Đúng' : 'Sai'}</span>
+                    <span class="text-slate-600 dark:text-slate-400">(${escapeHtml(st.explanation)})</span>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+  }).join('');
+
+  refreshIcons();
+}
+
+/* =========================================================
+   VIEW 4: FLASHCARDS
+   ========================================================= */
+function rebuildFlashcards(shuffle = false) {
+  const lesson = document.getElementById('fcLessonFilter').value;
+  let list = QUESTIONS.filter(q => lesson === 'all' || q.lesson === lesson);
+  if (shuffle) list = shuffleArray(list);
+  fcList = list;
+  fcIdx = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  if (fcList.length === 0) return;
+  const q = fcList[fcIdx];
+  const lessonObj = getLessonObj(q.lesson);
+
+  document.getElementById('fcCounter').textContent = `${fcIdx + 1} / ${fcList.length}`;
+  document.getElementById('fcFrontBadge').textContent = `${lessonObj.short} · ${q.type === 'mcq' ? 'Trắc nghiệm' : 'Đúng / Sai'}`;
+  document.getElementById('fcMasteredTag').classList.toggle('hidden', !store.masteredFc[q.id]);
+  document.getElementById('fcFrontQuestion').textContent = q.question;
+
+  const frontSub = document.getElementById('fcFrontSub');
+  if (q.type === 'mcq') {
+    frontSub.innerHTML = q.options.map((o, i) => `<div><strong>${LETTERS[i]}.</strong> ${escapeHtml(o)}</div>`).join('');
+  } else {
+    frontSub.innerHTML = q.statements.map(st => `<div><strong>${st.key})</strong> ${escapeHtml(st.text)}</div>`).join('');
+  }
+
+  const backContent = document.getElementById('fcBackContent');
+  if (q.type === 'mcq') {
+    backContent.innerHTML = `
+      <div class="p-3.5 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 font-bold">
+        Đáp án đúng: ${LETTERS[q.answer]}. ${escapeHtml(q.options[q.answer])}
+      </div>
+      <p class="text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</p>
+    `;
+  } else {
+    backContent.innerHTML = q.statements.map(st => `
+      <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+        <span class="font-bold">${st.key})</span>
+        <span class="font-bold px-2 py-0.5 rounded ${st.answer ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">${st.answer ? 'Đúng' : 'Sai'}</span>
+        <span class="text-slate-600 dark:text-slate-300 ml-1">${escapeHtml(st.explanation)}</span>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('flashcardInner').classList.toggle('rotate-y-180', fcFlipped);
+  refreshIcons();
+}
+
+/* =========================================================
+   VIEW 5: QUESTION BANK
+   ========================================================= */
+function renderBank() {
+  const kw = document.getElementById('bankSearchInput').value.trim().toLowerCase();
+  const lesson = document.getElementById('bankLessonFilter').value;
+  const type = document.getElementById('bankTypeFilter').value;
+
+  const filtered = QUESTIONS.filter(q => {
+    if (lesson !== 'all' && q.lesson !== lesson) return false;
+    if (type !== 'all' && q.type !== type) return false;
+    if (!kw) return true;
+    const hay = [
+      q.question,
+      q.explanation || '',
+      ...(q.options || []),
+      ...(q.statements ? q.statements.map(s => s.text + ' ' + s.explanation) : [])
+    ].join(' ').toLowerCase();
+    return hay.includes(kw);
+  });
+
+  document.getElementById('bankResultCount').textContent = `Hiển thị ${filtered.length} / ${QUESTIONS.length} câu hỏi`;
+  const listEl = document.getElementById('bankList');
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800 text-slate-500">Không tìm thấy câu hỏi nào phù hợp với từ khóa "${escapeHtml(kw)}".</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((q, i) => {
+    const lObj = getLessonObj(q.lesson);
+    const bm = !!store.bookmarks[q.id];
+    if (q.type === 'mcq') {
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${lObj.short}</span>
+              <span class="text-xs text-slate-400 font-semibold">Trắc nghiệm · #${i + 1}</span>
+            </div>
+            <button type="button" data-bank-bm="${q.id}" class="bank-bm-btn text-xs font-semibold px-2.5 py-1 rounded-lg border ${bm ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-500'}">
+              ${bm ? '★ Đã đánh dấu' : '☆ Đánh dấu'}
+            </button>
+          </div>
+          <div class="font-bold text-sm sm:text-base">${escapeHtml(q.question)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+            ${q.options.map((opt, idx) => {
+              const isAns = bankShowAnswers && idx === q.answer;
+              return `<div class="p-2.5 rounded-xl border ${isAns ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 font-bold text-emerald-800 dark:text-emerald-200' : 'border-slate-200 dark:border-slate-800'}"><strong>${LETTERS[idx]}.</strong> ${escapeHtml(opt)}</div>`;
+            }).join('')}
+          </div>
+          ${bankShowAnswers ? `<div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>` : ''}
+        </div>`;
+    } else {
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-xs font-bold">${lObj.short}</span>
+              <span class="text-xs text-slate-400 font-semibold">Đúng / Sai · #${i + 1}</span>
+            </div>
+            <button type="button" data-bank-bm="${q.id}" class="bank-bm-btn text-xs font-semibold px-2.5 py-1 rounded-lg border ${bm ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-500'}">
+              ${bm ? '★ Đã đánh dấu' : '☆ Đánh dấu'}
+            </button>
+          </div>
+          <div class="font-bold text-sm sm:text-base">${escapeHtml(q.question)}</div>
+          <div class="space-y-2 text-sm">
+            ${q.statements.map(st => `
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+                <div>
+                  <strong>${st.key})</strong> ${escapeHtml(st.text)}
+                  ${bankShowAnswers ? `<span class="ml-2 inline-block px-2 py-0.5 rounded text-xs font-bold ${st.answer ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">${st.answer ? '→ Đúng' : '→ Sai'}</span>` : ''}
+                </div>
+                ${bankShowAnswers ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Giải thích: ${escapeHtml(st.explanation)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+  }).join('');
+
+  listEl.querySelectorAll('.bank-bm-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.bankBm;
+      store.bookmarks[id] = !store.bookmarks[id];
+      if (!store.bookmarks[id]) delete store.bookmarks[id];
+      saveStore();
+      renderBank();
+    });
+  });
+}
+
+/* =========================================================
+   INIT & EVENT LISTENERS
+   ========================================================= */
+function populateLessonSelects() {
+  const selects = ['practiceLessonFilter', 'fcLessonFilter', 'bankLessonFilter'];
+  selects.forEach(selId => {
+    const sel = document.getElementById(selId);
+    LESSONS.forEach(l => {
+      const count = QUESTIONS.filter(q => q.lesson === l.id).length;
+      const opt = document.createElement('option');
+      opt.value = l.id;
+      opt.textContent = `${l.short}: ${l.title} (${count} câu)`;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function initEvents() {
+  // Nav buttons
+  document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.nav));
+  });
+  document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('dashboard'));
+  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.toggle('hidden');
+  });
+
+  // Theme toggle
+  document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    store.theme = store.theme === 'dark' ? 'light' : 'dark';
+    saveStore();
+    applyTheme();
+  });
+
+  // Dashboard buttons
+  document.getElementById('heroStartPractice').addEventListener('click', () => {
+    buildPracticeSession();
+    switchView('practice');
+  });
+  document.getElementById('heroStartExam').addEventListener('click', () => switchView('exam'));
+  document.getElementById('quickReviewWrongBtn').addEventListener('click', () => {
+    document.getElementById('practiceLessonFilter').value = 'all';
+    document.getElementById('practiceTypeFilter').value = 'all';
+    document.getElementById('practiceStatusFilter').value = 'wrong';
+    buildPracticeSession();
+    switchView('practice');
+  });
+  document.getElementById('quickReviewBookmarkBtn').addEventListener('click', () => {
+    document.getElementById('practiceLessonFilter').value = 'all';
+    document.getElementById('practiceTypeFilter').value = 'all';
+    document.getElementById('practiceStatusFilter').value = 'bookmarked';
+    buildPracticeSession();
+    switchView('practice');
+  });
+  document.getElementById('resetProgressBtn').addEventListener('click', () => {
+    openModal(
+      'Đặt lại toàn bộ tiến độ?',
+      'Toàn bộ thống kê làm bài, câu đánh dấu sao, thẻ đã thuộc và lịch sử thi thử sẽ bị xóa.',
+      () => {
+        const curTheme = store.theme;
+        store = defaultProgress();
+        store.theme = curTheme;
+        saveStore();
+        renderDashboard();
+        showToast('Đã đặt lại tiến độ học tập');
+      },
+      'Xóa tiến độ'
+    );
+  });
+
+  // Practice filters
+  ['practiceLessonFilter', 'practiceTypeFilter', 'practiceStatusFilter', 'practiceShuffleQ', 'practiceShuffleOpt'].forEach(id => {
+    document.getElementById(id).addEventListener('change', buildPracticeSession);
+  });
+  document.getElementById('practiceRedoSessionBtn').addEventListener('click', buildPracticeSession);
+
+  // Exam preset cards visual toggle
+  document.querySelectorAll('input[name="examPreset"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.exam-preset-card').forEach(card => {
+        const inp = card.querySelector('input');
+        if (inp.checked) {
+          card.classList.add('border-indigo-600', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+          card.classList.remove('border-slate-200', 'dark:border-slate-700');
+        } else {
+          card.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+          card.classList.add('border-slate-200', 'dark:border-slate-700');
+        }
+      });
+    });
+  });
+
+  document.getElementById('startExamBtn').addEventListener('click', startExam);
+  document.getElementById('examQuitBtn').addEventListener('click', () => {
+    openModal('Thoát phòng thi?', 'Bài làm hiện tại sẽ không được lưu. Bạn có muốn thoát?', () => {
+      stopExamTimer();
+      examState.active = false;
+      examState.lastResult = null;
+      renderExamView();
+    }, 'Thoát');
+  });
+  document.getElementById('examSubmitTriggerBtn').addEventListener('click', () => {
+    const unanswered = examState.questions.length - examState.questions.filter(isExamQuestionAnswered).length;
+    const msg = unanswered > 0
+      ? `Bạn vẫn còn ${unanswered} câu chưa hoàn thành đủ. Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+      : 'Bạn đã hoàn thành tất cả các câu hỏi. Xác nhận nộp bài để chấm điểm?';
+    openModal('Xác nhận nộp bài', msg, submitExam, 'Nộp bài ngay');
+  });
+  document.getElementById('examNewAttemptBtn').addEventListener('click', () => {
+    examState.lastResult = null;
+    renderExamView();
+  });
+  document.querySelectorAll('.review-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      examState.reviewFilter = btn.dataset.reviewFilter;
+      renderExamResult();
+    });
+  });
+
+  // Flashcards
+  document.getElementById('fcLessonFilter').addEventListener('change', () => rebuildFlashcards(false));
+  document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+    rebuildFlashcards(true);
+    showToast('Đã trộn ngẫu nhiên bộ thẻ');
+  });
+  document.getElementById('flashcardBox').addEventListener('click', () => {
+    fcFlipped = !fcFlipped;
+    document.getElementById('flashcardInner').classList.toggle('rotate-y-180', fcFlipped);
+  });
+  document.getElementById('fcPrevBtn').addEventListener('click', () => {
+    if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderFlashcard(); }
+  });
+  document.getElementById('fcNextBtn').addEventListener('click', () => {
+    if (fcIdx < fcList.length - 1) { fcIdx++; fcFlipped = false; renderFlashcard(); }
+  });
+  document.getElementById('fcMarkMasteredBtn').addEventListener('click', () => {
+    const q = fcList[fcIdx];
+    store.masteredFc[q.id] = true;
+    saveStore();
+    showToast('Đã đánh dấu thuộc thẻ này');
+    if (fcIdx < fcList.length - 1) { fcIdx++; fcFlipped = false; }
+    renderFlashcard();
+  });
+  document.getElementById('fcMarkReviewBtn').addEventListener('click', () => {
+    const q = fcList[fcIdx];
+    delete store.masteredFc[q.id];
+    store.bookmarks[q.id] = true;
+    saveStore();
+    showToast('Đã thêm vào danh sách cần ôn thêm');
+    if (fcIdx < fcList.length - 1) { fcIdx++; fcFlipped = false; }
+    renderFlashcard();
+  });
+
+  // Bank
+  document.getElementById('bankSearchInput').addEventListener('input', renderBank);
+  document.getElementById('bankLessonFilter').addEventListener('change', renderBank);
+  document.getElementById('bankTypeFilter').addEventListener('change', renderBank);
+  document.getElementById('bankToggleAnswersBtn').addEventListener('click', () => {
+    bankShowAnswers = !bankShowAnswers;
+    document.getElementById('bankToggleAnswersBtn').textContent = bankShowAnswers ? 'Ẩn đáp án' : 'Hiện đáp án';
+    renderBank();
+  });
+
+  // Modal
+  document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+  document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+    const fn = modalConfirmHandler;
+    closeModal();
+    if (typeof fn === 'function') fn();
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (!document.getElementById('appModal').classList.contains('hidden')) {
+      if (e.key === 'Escape') closeModal();
+      return;
+    }
+
+    if (activeView === 'practice' && practiceList.length > 0) {
+      const q = practiceList[practiceIdx];
+      const ans = practiceSessionAnswers[q.id];
+      if (e.key === 'ArrowRight' && practiceIdx < practiceList.length - 1) {
+        practiceIdx++; renderPractice();
+      } else if (e.key === 'ArrowLeft' && practiceIdx > 0) {
+        practiceIdx--; renderPractice();
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('practiceBookmarkBtn')?.click();
+      } else if (q.type === 'mcq' && !ans.submitted) {
+        const keyMap = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+        const dispIdx = keyMap[e.key.toLowerCase()];
+        if (typeof dispIdx === 'number') {
+          const origIdx = ans.optionOrder[dispIdx];
+          ans.selected = origIdx;
+          ans.submitted = true;
+          const isRight = origIdx === q.answer;
+          store.results[q.id] = { correct: isRight, scoreRatio: isRight ? 1 : 0 };
+          saveStore();
+          renderPractice();
+        }
+      }
+    } else if (activeView === 'flashcards' && fcList.length > 0) {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        fcFlipped = !fcFlipped;
+        document.getElementById('flashcardInner').classList.toggle('rotate-y-180', fcFlipped);
+      } else if (e.key === 'ArrowRight' && fcIdx < fcList.length - 1) {
+        fcIdx++; fcFlipped = false; renderFlashcard();
+      } else if (e.key === 'ArrowLeft' && fcIdx > 0) {
+        fcIdx--; fcFlipped = false; renderFlashcard();
+      }
+    }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  populateLessonSelects();
+  initEvents();
+  applyTheme();
+  performSwitchView('dashboard');
+});
+</script>
+</body>
+</html>
